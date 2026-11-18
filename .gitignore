@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+data/
+models/*.joblib
+models/*.pkl
+node_modules/
+.env
+*.csv
+
