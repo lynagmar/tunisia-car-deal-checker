@@ -1,0 +1,21 @@
+:root {
+  color-scheme: dark;
+  --bg: #090c11; --panel: #121821; --panel2: #18202c; --line: #2a3547;
+  --text: #e9eef5; --muted: #9fb0c7; --accent: #ffb020; --accent2: #ff5a4a; --ice: #7fd0ff;
+  --good: #3ddc97; --bad: #ff5a4a; --warn: #ffb020;
+  --num: Barlow, Bahnschrift, "Segoe UI", system-ui, sans-serif;
+  --mono: var(--num);
+  --display: Barlow, Bahnschrift, "Segoe UI Black", system-ui, sans-serif;
+}
+body {
+  margin: 0; color: var(--text); font-family: var(--num); line-height: 1.45;
+  background:
+    radial-gradient(800px 380px at 10% -6%, rgba(127, 208, 255, 0.18), transparent 70%),
+    radial-gradient(800px 380px at 92% -6%, rgba(255, 176, 32, 0.16), transparent 70%),
+    radial-gradient(#05070a 15%, transparent 16%) 0 0 / 14px 14px,
+    radial-gradient(#05070a 15%, transparent 16%) 7px 7px / 14px 14px,
+    radial-gradient(rgba(255, 255, 255, 0.07) 15%, transparent 20%) 0 1px / 14px 14px,
+    radial-gradient(rgba(255, 255, 255, 0.07) 15%, transparent 20%) 7px 8px / 14px 14px,
+    #10141b;
+  background-attachment: fixed;
+}
