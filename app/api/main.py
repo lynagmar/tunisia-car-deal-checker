@@ -1,10 +1,11 @@
+import os
 from pathlib import Path
 from typing import Optional
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-from src.predict import predict
+from src.predict import predict, _load
 
 ROOT = Path(__file__).resolve().parents[2]
 DF = pd.read_csv(ROOT / "data" / "processed" / "used_cars_clean.csv")
@@ -14,11 +15,13 @@ BRANDS = {
 }
 FUELS = sorted(DF["fuel"].dropna().unique().tolist())
 GEARBOXES = sorted(DF["gearbox"].dropna().unique().tolist())
+_load() 
+ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
 
 app = FastAPI(title="Tunisia Car Deal Checker API")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=ORIGINS,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -53,7 +56,12 @@ def predict_route(car: CarIn):
         result = predict(data)
     except Exception as e:
         raise HTTPException(400, f"Prediction failed: {e}")
-    return {k: plain(v) for k, v in result.items()}
+
+    out = {k: plain(v) for k, v in result.items()}
+    same = DF[(DF["brand"] == car.brand) & (DF["model"] == car.model)]
+    out["n_model"] = int(len(same))
+    out["n_similar"] = int(same["year"].between(car.year - 2, car.year + 2).sum())
+    return out
 
 @app.get("/similar")
 def similar(brand: str, model: str, year: int):
