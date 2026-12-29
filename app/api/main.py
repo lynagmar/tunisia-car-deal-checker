@@ -73,3 +73,7 @@ def similar(brand: str, model: str, year: int):
     if len(d) > 50:
         d = d.sample(50, random_state=0)
     return d[["year", "mileage", "price"]].astype(int).to_dict(orient="records")
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
