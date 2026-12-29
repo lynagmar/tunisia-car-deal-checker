@@ -1,10 +1,13 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
-data/
-models/*.joblib
-models/*.pkl
 node_modules/
 .env
 *.csv
-
+*.pkl
+models/*.joblib
+data/*
+!data/processed/
+data/processed/*
+!data/processed/used_cars_clean.csv
+!models/price_model.joblib
