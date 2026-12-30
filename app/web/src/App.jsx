@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { T } from "./text";
 import "./App.css";
 import Gauge from "./Gauge";
@@ -7,8 +7,8 @@ import Odometer from "./Odometer";
 import Similar from "./Similar";
 import Negotiation from "./Negotiation";
 import ShareCard from "./ShareCard";
-import { API } from "./api.js";
-
+import { apiFetch } from "./api.js";
+import Splash from "./Splash";
 
 const EMPTY = {
   brand: "", model: "", year: "", mileage: "", fuel: "", gearbox: "",
@@ -53,13 +53,19 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const resultsRef = useRef(null);
   const showResult = result && car && !loading;
+  const [loadErr, setLoadErr] = useState(false);
+  const [waking, setWaking] = useState(false);
 
-  useEffect(() => {
-    fetch(`${API}/options`)
+  const load = useCallback(() => {
+    setLoadErr(false);
+    apiFetch("/options", undefined, setWaking)
       .then((r) => r.json())
       .then(setOpts)
-      .catch(() => setApiErr(T.err.api));
+      .catch(() => setLoadErr(true))
+      .finally(() => setWaking(false));
   }, []);
+
+  useEffect(() => { load(); }, [load]);
 
   const set = (k) => (e) => {
     const v = e.target.value;
@@ -96,11 +102,11 @@ export default function App() {
     if (window.matchMedia("(max-width: 859px)").matches)
       resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
     try {
-      const r = await fetch(`${API}/predict`, {
+      const r = await apiFetch("/predict", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(body),
-      });
+      }, setWaking);
       if (!r.ok) throw new Error();
       setResult(await r.json());
       setCar({ ...body, color: f.color, condition: f.condition });
@@ -108,12 +114,15 @@ export default function App() {
     } catch {
       setApiErr(T.err.api);
     } finally {
+      setWaking(false);
       const left = 900 - (Date.now() - started);
       if (left > 0) await new Promise((res) => setTimeout(res, left));
       setLoading(false);
     }
   }
 
+  if (!opts) return <Splash failed={loadErr} onRetry={load} />;
+  
   return (
     <div className="page">
       <header>
@@ -121,6 +130,7 @@ export default function App() {
         <h1>{T.title}</h1>
         <p>{T.subtitle}</p>
       </header>
+      {waking && <p className="status" role="status">{T.waking}</p>}
       <main className="layout">
         <form className="panel" onSubmit={submit} noValidate>
           <h2 className="panel-title">{T.formTitle}</h2>
@@ -147,11 +157,10 @@ export default function App() {
           <Odometer km={f.mileage} />
           <div aria-live="polite">
             {apiErr && <p className="error">{apiErr}</p>}
-            {loading ? <p className="status">{T.loading}</p> : result ? <Gauge result={result} /> : <p>{T.resultEmpty}</p>}
+            {loading ? <p className="status">{waking ? T.waking : T.loading}</p> : result ? <Gauge result={result} /> : <p>{T.resultEmpty}</p>}
           </div>
           {showResult && <ShareCard car={car} result={result} />}
           {showResult && <Negotiation car={car} result={result} />}
-          {/* {showResult && <WhatIf key={`${car.brand}${car.model}${car.year}${car.mileage}${result.fair_mid}`} car={car} base={result} />} */}
           {showResult && <Similar car={car} />}
         </section>
       </main>

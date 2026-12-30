@@ -97,4 +97,12 @@ export const T = {
     specs: (c) => `${c.mileage.toLocaleString("en-US")} km · ${c.fuel} · ${c.gearbox}`,
   },
   loading: "Checking the price...",
+  splash: {
+    title: "Starting the engine...",
+    sub: "The free server was asleep and is waking up. This takes up to a minute, and only on the first visit.",
+    seconds: (s) => `${s} s`,
+    failTitle: "The server did not answer",
+    failSub: "It may still be starting. Try again in a moment.",
+    retry: "Try again",
+  },
 };

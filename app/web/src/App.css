@@ -134,6 +134,16 @@ input, select { font: 500 1rem var(--num); letter-spacing: 0.02em; }
 .status { display: flex; align-items: center; gap: 10px; margin: 8px 0; color: var(--ice); font: italic 700 1.1rem var(--display); }
 .status::before { content: ""; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; }
 
+.splash { min-height: 100vh; display: grid; place-items: center; padding: 16px; animation: fadein 0.3s ease 0.5s both; }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+.splash-box { width: min(480px, 100%); text-align: center; }
+.splash-title { margin: 8px 0; font: italic 700 1.8rem var(--display); }
+.splash .car figcaption { display: none; }
+.bar { height: 6px; margin: 16px auto 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.bar span { display: block; width: 40%; height: 100%; background: linear-gradient(90deg, var(--accent), var(--ice)); animation: slide 1.2s ease-in-out infinite; }
+@keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.splash-time { margin: 0; color: var(--muted); font: 0.85rem var(--num); }
+
 footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
   gap: 8px 24px; justify-content: space-between; align-items: center; color: var(--muted); font-size: 0.85rem; }
 footer p { margin: 0; }
