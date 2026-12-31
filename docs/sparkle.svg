@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 30" width="400" height="30" role="img" aria-label="decorative sparkles">
+  <defs>
+    <path id="s" d="M0 -9 Q0 0 9 0 Q0 0 0 9 Q0 0 -9 0 Q0 0 0 -9Z"/>
+    <linearGradient id="l"><stop offset="0" stop-color="#ffb020" stop-opacity="0"/><stop offset="1" stop-color="#ffb020" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="r"><stop offset="0" stop-color="#ffb020" stop-opacity=".85"/><stop offset="1" stop-color="#ffb020" stop-opacity="0"/></linearGradient>
+  </defs>
+  <rect x="20" y="14.25" width="150" height="1.5" fill="url(#l)"/>
+  <rect x="230" y="14.25" width="150" height="1.5" fill="url(#r)"/>
+  <use href="#s" transform="translate(200 15) scale(1.2)" fill="#ffb020"><animate attributeName="opacity" values=".5;1;.5" dur="2.4s" repeatCount="indefinite"/></use>
+  <use href="#s" transform="translate(178 15) scale(.55)" fill="#5aaee0"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin=".4s" repeatCount="indefinite"/></use>
+  <use href="#s" transform="translate(222 15) scale(.55)" fill="#5aaee0"><animate attributeName="opacity" values=".2;1;.2" dur="2.4s" begin=".8s" repeatCount="indefinite"/></use>
+  <circle cx="160" cy="15" r="1.6" fill="#d9a6ff"><animate attributeName="opacity" values=".2;1;.2" dur="3s" begin=".2s" repeatCount="indefinite"/></circle>
+  <circle cx="240" cy="15" r="1.6" fill="#d9a6ff"><animate attributeName="opacity" values=".2;1;.2" dur="3s" begin="1s" repeatCount="indefinite"/></circle>
+</svg>
